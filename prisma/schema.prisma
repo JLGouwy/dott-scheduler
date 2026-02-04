@@ -10,4 +10,37 @@ datasource db {
   provider = "sqlite"
 }
 
-// Booking model will be added in Plan 02
+enum BookingStatus {
+  PENDING
+  APPROVED
+  DECLINED
+  CANCELLED
+}
+
+model Booking {
+  id     Int           @id @default(autoincrement())
+  status BookingStatus @default(PENDING)
+
+  // Slot definition: all times stored in UTC.
+  // `date` is the Brussels calendar day (derived from startTime in Brussels tz).
+  // This is the first element of the unique constraint for efficient date-range queries.
+  date      DateTime
+  startTime DateTime
+  endTime   DateTime
+
+  // Unique constraint: one booking per (date, startTime).
+  // Database-level guard against double-booking race conditions.
+  @@unique([date, startTime])
+
+  // Company and contact details (collected for invoicing)
+  companyName String
+  vatNumber   String
+  firstName   String
+  lastName    String
+  email       String
+  phone       String
+
+  // Audit timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
