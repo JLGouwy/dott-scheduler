@@ -1,0 +1,156 @@
+---
+phase: 01-foundation
+plan: 01
+subsystem: database
+tags: [next.js, prisma, sqlite, tailwind, shadcn, better-sqlite3, dotenv]
+
+# Dependency graph
+requires: []
+provides:
+  - Next.js 16 App Router project scaffold with TypeScript and Tailwind CSS 4
+  - shadcn/ui initialized and configured
+  - Prisma 7 with SQLite driver adapter, client singleton, and generated client
+  - PrismaClient importable from lib/generated/prisma/client
+affects: [01-02, 01-03, 02-01, schema definition, booking model, API routes]
+
+# Tech tracking
+tech-stack:
+  added: [next@16.1.6, @prisma/client@7.3.0, @prisma/adapter-better-sqlite3@7.3.0, prisma@7.3.0, @date-fns/tz, dotenv, tailwindcss@4, shadcn/ui]
+  patterns:
+    - "Prisma 7 flat layout: generated client at lib/generated/prisma, config in prisma.config.ts"
+    - "PrismaClient singleton via globalThis caching for HMR safety in Next.js dev"
+    - "Driver adapter pattern: PrismaBetterSqlite3 passed to PrismaClient constructor"
+    - "Datasource URL configured in prisma.config.ts only (Prisma 7 removes url from schema.prisma)"
+
+key-files:
+  created:
+    - lib/prisma.ts
+    - lib/utils.ts
+    - .env.example
+    - prisma/schema.prisma
+    - prisma.config.ts
+    - app/layout.tsx
+    - app/page.tsx
+    - components.json
+    - package.json
+    - tsconfig.json
+  modified:
+    - .gitignore
+
+key-decisions:
+  - "Adopted Prisma 7 flat layout (lib/generated/prisma) as scaffolded, rather than overriding to src/lib convention -- matches tooling defaults and existing .gitignore"
+  - "Import path lib/prisma.ts -> ./generated/prisma/client (Prisma 7 uses client.ts as entry, not index.ts)"
+  - "DATABASE_URL fallback set to file:./prisma/dev.db in both prisma.config.ts and lib/prisma.ts"
+
+patterns-established:
+  - "PrismaClient singleton: lib/prisma.ts exports prisma via globalThis cache"
+  - "Prisma config: prisma.config.ts loads dotenv/config, defines schema path and datasource URL"
+  - "Path alias @/* maps to project root (flat layout, no src/)"
+
+# Metrics
+duration: 4min
+completed: 2026-02-04
+---
+
+# Phase 1 Plan 01: Foundation Summary
+
+**Next.js 16 scaffold with Prisma 7 SQLite driver adapter client singleton, shadcn/ui, and Tailwind CSS 4**
+
+## Performance
+
+- **Duration:** 4 min
+- **Started:** 2026-02-04T14:42:56Z
+- **Completed:** 2026-02-04T14:47:17Z
+- **Tasks:** 2
+- **Files modified:** 11
+
+## Accomplishments
+- Next.js 16.1.6 with App Router, TypeScript, Tailwind CSS 4, and ESLint scaffolded
+- shadcn/ui initialized with Neutral base color, lib/utils.ts and components.json in place
+- Prisma 7 configured with SQLite provider; prisma.config.ts uses defineConfig with dotenv
+- PrismaClient singleton created at lib/prisma.ts using PrismaBetterSqlite3 driver adapter
+- Generated Prisma client at lib/generated/prisma; application builds and serves cleanly
+
+## Task Commits
+
+Each task was committed atomically:
+
+1. **Task 1: Scaffold Next.js and install dependencies** - `1d78ba3` (feat)
+2. **Task 2: Configure Prisma 7 and create client singleton** - `2cee389` (feat)
+
+**Plan metadata:** (committed below as docs)
+
+## Files Created/Modified
+- `package.json` - Project manifest: next, prisma, shadcn, @date-fns/tz, dotenv
+- `prisma/schema.prisma` - Prisma schema with SQLite provider and generator output to lib/generated/prisma
+- `prisma.config.ts` - Prisma 7 config: defineConfig, dotenv/config, datasource URL with fallback
+- `lib/prisma.ts` - PrismaClient singleton with PrismaBetterSqlite3 adapter and globalThis HMR cache
+- `lib/utils.ts` - shadcn/ui utility (cn function)
+- `.env.example` - DATABASE_URL reference for version control
+- `.gitignore` - Added !.env.example negation; lib/generated/prisma excluded
+- `app/layout.tsx` - Root layout with Tailwind globals
+- `app/page.tsx` - Default landing page
+- `components.json` - shadcn/ui configuration
+- `tsconfig.json` - TypeScript config with @/* path alias and bundler module resolution
+
+## Decisions Made
+- Adopted Prisma 7 flat layout (lib/generated/prisma) as scaffolded by the tool, rather than overriding to the plan's src/lib convention. The tooling, .gitignore, and import aliases all align with this structure out of the box.
+- Import in lib/prisma.ts uses `./generated/prisma/client` because Prisma 7 generates client.ts as the entry point rather than an index.ts barrel file.
+- DATABASE_URL fallback value `file:./prisma/dev.db` set in both prisma.config.ts (for Prisma CLI) and lib/prisma.ts (for runtime), ensuring the app works even without a .env file present.
+
+## Deviations from Plan
+
+### Auto-fixed Issues
+
+**1. [Rule 1 - Bug] Prisma 7 schema.prisma does not support datasource url field**
+- **Found during:** Task 2 (Prisma client generation)
+- **Issue:** Plan specified `url = env("DATABASE_URL")` in datasource block. Prisma 7 removed this field; datasource URL is configured exclusively in prisma.config.ts.
+- **Fix:** Removed `url` from datasource block in schema.prisma. prisma.config.ts (already generated by `prisma init`) already contained the datasource URL configuration.
+- **Files modified:** prisma/schema.prisma
+- **Verification:** `npx prisma generate` succeeded after removal
+- **Committed in:** 2cee389 (Task 2 commit)
+
+**2. [Rule 1 - Bug] Prisma 7 generated client entry point is client.ts, not index.ts**
+- **Found during:** Task 2 (TypeScript compilation)
+- **Issue:** Plan specified import from `generated/prisma` (implying an index barrel). Prisma 7 generates `client.ts` as the main entry. Import of `./generated/prisma` failed with TS2307.
+- **Fix:** Updated import path in lib/prisma.ts to `./generated/prisma/client`.
+- **Files modified:** lib/prisma.ts
+- **Verification:** `npx tsc --noEmit` passed with zero errors
+- **Committed in:** 2cee389 (Task 2 commit)
+
+**3. [Rule 3 - Blocking] Next.js scaffold refused existing directory**
+- **Found during:** Task 1 (create-next-app invocation)
+- **Issue:** `create-next-app` refused to scaffold into the existing directory due to .planning/ and .claude/ directories, even with --force.
+- **Fix:** Scaffolded into a temporary directory, copied all files into the main project, then ran `npm install` fresh (copied node_modules had broken symlinks).
+- **Files modified:** All scaffold output files
+- **Verification:** `npm run build` succeeded
+- **Committed in:** 1d78ba3 (Task 1 commit)
+
+**4. [Rule 1 - Bug] Flat layout adaptation**
+- **Found during:** Task 1 (post-scaffold review)
+- **Issue:** Plan referenced src/app/ and src/lib/ paths. Next.js 16.1.6 with create-next-app scaffolds a flat layout (app/ and lib/ at project root). The @/* alias maps to root, not src/.
+- **Fix:** All files placed at project root following the scaffolded convention. lib/prisma.ts instead of src/lib/prisma.ts. No functional impact.
+- **Files modified:** All created files use flat paths
+- **Verification:** Build, tsc, and server start all pass
+- **Committed in:** 1d78ba3 and 2cee389
+
+---
+
+**Total deviations:** 4 auto-fixed (2 Prisma 7 API changes, 1 blocking scaffold issue, 1 layout adaptation)
+**Impact on plan:** All fixes were necessary to align with Prisma 7 and Next.js 16.1.6 actual behavior. No scope creep; all must_haves satisfied.
+
+## Issues Encountered
+- Node.js module resolution error after copying node_modules from temp directory (symlinks in .bin/ pointed to wrong relative paths). Fixed by running `npm install` fresh in the target directory.
+
+## User Setup Required
+None - no external service configuration required. SQLite database file is created locally at prisma/dev.db on first migration.
+
+## Next Phase Readiness
+- Project foundation complete: builds, starts, and serves at localhost:3000
+- PrismaClient singleton ready for schema definition in Plan 02
+- All Phase 1 dependencies installed and importable
+- Next step: define Booking model in prisma/schema.prisma (Plan 02)
+
+---
+*Phase: 01-foundation*
+*Completed: 2026-02-04*
