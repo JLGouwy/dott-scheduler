@@ -12,7 +12,7 @@ See: .planning/PROJECT.md (updated 2026-02-03)
 Phase: 1 of 5 (Foundation)
 Plan: 2 of 2 in current phase
 Status: Phase complete
-Last activity: 2026-02-04 -- Completed 01-02-PLAN.md (Booking model + timezone utilities)
+Last activity: 2026-02-04 -- Phase 1 verified complete (timezone label fix applied)
 
 Progress: [██░░░░░░░░] ~20% (2 plans complete, phase 1 done)
 
@@ -50,6 +50,7 @@ Recent decisions affecting current work:
 - 01-02: date-fns added as explicit dependency. @date-fns/tz does not pull it transitively; format/startOfDay require it directly.
 - 01-02: datasource block kept without url field per 01-01 pattern. prisma.config.ts owns DATABASE_URL.
 - 01-02: prisma/dev.db added to .gitignore.
+- 01-02: Intl.DateTimeFormat with en-GB locale for CET/CEST labels (en-US produces GMT+N).
 
 ### Pending Todos
 
@@ -62,5 +63,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-04T19:04:52Z
-Stopped at: Completed 01-02-PLAN.md. Phase 1 foundation is complete. Booking model, migration, and timezone utilities all in place.
+Stopped at: Phase 1 verified complete. Ready for Phase 2 (Calendar and Booking).
 Resume file: None

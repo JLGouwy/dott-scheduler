@@ -12,7 +12,7 @@ Dott Scheduler ships as a single Next.js monolith: a public calendar and booking
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation** - Data model, timezone strategy, and project scaffolding
+- [x] **Phase 1: Foundation** - Data model, timezone strategy, and project scaffolding
 - [ ] **Phase 2: Calendar and Booking** - Public calendar view and booking submission flow
 - [ ] **Phase 3: Notifications** - Email infrastructure and all booking-event notifications
 - [ ] **Phase 4: Backoffice** - Operator login, dashboard, and approval workflow
@@ -30,8 +30,8 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. All times stored in the database are UTC; any time displayed anywhere in the application is converted to Brussels timezone (CET/CEST) with an explicit timezone label.
 **Plans**: 2 plans
 Plans:
-- [ ] 01-01-PLAN.md - Scaffold Next.js and configure Prisma 7 with SQLite
-- [ ] 01-02-PLAN.md - Define Booking schema and timezone utilities
+- [x] 01-01-PLAN.md - Scaffold Next.js and configure Prisma 7 with SQLite
+- [x] 01-02-PLAN.md - Define Booking schema and timezone utilities
 
 ### Phase 2: Calendar and Booking
 **Goal**: A prospect can browse the room's availability and complete a booking by entering company and contact details, with pricing and the cancellation policy visible throughout.
@@ -85,7 +85,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/2 | Not started | - |
+| 1. Foundation | 2/2 | Complete | 2026-02-04 |
 | 2. Calendar and Booking | 0/TBD | Not started | - |
 | 3. Notifications | 0/TBD | Not started | - |
 | 4. Backoffice | 0/TBD | Not started | - |
