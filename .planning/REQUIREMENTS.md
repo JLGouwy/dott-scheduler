@@ -78,36 +78,36 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| CAL-01 | TBD | Pending |
-| CAL-02 | TBD | Pending |
-| CAL-03 | TBD | Pending |
-| BOOK-01 | TBD | Pending |
-| BOOK-02 | TBD | Pending |
-| BOOK-03 | TBD | Pending |
-| BOOK-04 | TBD | Pending |
-| BOOK-05 | TBD | Pending |
-| BOOK-06 | TBD | Pending |
-| BOOK-07 | TBD | Pending |
-| BOOK-08 | TBD | Pending |
-| NOTIF-01 | TBD | Pending |
-| NOTIF-02 | TBD | Pending |
-| NOTIF-03 | TBD | Pending |
-| NOTIF-04 | TBD | Pending |
-| NOTIF-05 | TBD | Pending |
-| BACK-01 | TBD | Pending |
-| BACK-02 | TBD | Pending |
-| BACK-03 | TBD | Pending |
-| BACK-04 | TBD | Pending |
-| CANCEL-01 | TBD | Pending |
-| CANCEL-02 | TBD | Pending |
-| CANCEL-03 | TBD | Pending |
-| CANCEL-04 | TBD | Pending |
+| CAL-01 | Phase 2 - Calendar and Booking | Pending |
+| CAL-02 | Phase 2 - Calendar and Booking | Pending |
+| CAL-03 | Phase 1 - Foundation | Pending |
+| BOOK-01 | Phase 2 - Calendar and Booking | Pending |
+| BOOK-02 | Phase 2 - Calendar and Booking | Pending |
+| BOOK-03 | Phase 2 - Calendar and Booking | Pending |
+| BOOK-04 | Phase 2 - Calendar and Booking | Pending |
+| BOOK-05 | Phase 2 - Calendar and Booking | Pending |
+| BOOK-06 | Phase 2 - Calendar and Booking | Pending |
+| BOOK-07 | Phase 2 - Calendar and Booking | Pending |
+| BOOK-08 | Phase 2 - Calendar and Booking | Pending |
+| NOTIF-01 | Phase 3 - Notifications | Pending |
+| NOTIF-02 | Phase 3 - Notifications | Pending |
+| NOTIF-03 | Phase 3 - Notifications | Pending |
+| NOTIF-04 | Phase 3 - Notifications | Pending |
+| NOTIF-05 | Phase 3 - Notifications | Pending |
+| BACK-01 | Phase 4 - Backoffice | Pending |
+| BACK-02 | Phase 4 - Backoffice | Pending |
+| BACK-03 | Phase 4 - Backoffice | Pending |
+| BACK-04 | Phase 4 - Backoffice | Pending |
+| CANCEL-01 | Phase 5 - Cancellation | Pending |
+| CANCEL-02 | Phase 5 - Cancellation | Pending |
+| CANCEL-03 | Phase 5 - Cancellation | Pending |
+| CANCEL-04 | Phase 5 - Cancellation | Pending |
 
 **Coverage:**
 - v1 requirements: 24 total
-- Mapped to phases: 0
-- Unmapped: 24 ⚠️
+- Mapped to phases: 24
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-04*
-*Last updated: 2026-02-04 after initial definition*
+*Last updated: 2026-02-04 after roadmap creation -- traceability populated*
