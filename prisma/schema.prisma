@@ -9,3 +9,5 @@ generator client {
 datasource db {
   provider = "sqlite"
 }
+
+// Booking model will be added in Plan 02
