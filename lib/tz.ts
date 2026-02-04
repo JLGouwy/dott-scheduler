@@ -58,13 +58,25 @@ export function brusselsToUTC(
 }
 
 /**
+ * Get the short timezone name (CET or CEST) for a given date.
+ * Uses Intl.DateTimeFormat which correctly returns CET/CEST for Europe/Brussels.
+ */
+function getTimezoneLabel(date: Date): string {
+  const formatter = new Intl.DateTimeFormat("en-US", {
+    timeZone: SPACE_TZ,
+    timeZoneName: "short",
+  });
+  const parts = formatter.formatToParts(date);
+  const tzPart = parts.find((p) => p.type === "timeZoneName");
+  return tzPart?.value ?? "CET";
+}
+
+/**
  * Format a time slot for user-facing display with timezone label.
  *
  * Examples:
  *   formatSlot(startUtc, endUtc)
  *     => "15 July 2026, 10:00-11:30 CEST"
- *
- * The `zzz` token outputs CET or CEST automatically based on DST.
  */
 export function formatSlot(startUtc: Date, endUtc: Date): string {
   const start = toBrussels(startUtc);
@@ -72,7 +84,7 @@ export function formatSlot(startUtc: Date, endUtc: Date): string {
   const dateStr = format(start, "d MMMM yyyy");
   const startTime = format(start, "HH:mm");
   const endTime = format(end, "HH:mm");
-  const tzLabel = format(start, "zzz"); // "CET" or "CEST"
+  const tzLabel = getTimezoneLabel(startUtc);
   return `${dateStr}, ${startTime}-${endTime} ${tzLabel}`;
 }
 
@@ -80,10 +92,18 @@ export function formatSlot(startUtc: Date, endUtc: Date): string {
  * Format a date for display with explicit timezone label.
  * Flexible formatting for various UI contexts.
  *
- * Example: formatForDisplay(date, "d MMMM yyyy, HH:mm zzz")
+ * For timezone label, use {tz} placeholder which will be replaced with CET/CEST.
+ * Example: formatForDisplay(date, "d MMMM yyyy, HH:mm {tz}")
  *   => "15 July 2026, 10:00 CEST"
+ *
+ * Note: date-fns zzz token produces GMT+N, so we use Intl for the label.
  */
 export function formatForDisplay(utcDate: Date, pattern: string): string {
   const zoned = toBrussels(utcDate);
-  return format(zoned, pattern);
+  const formatted = format(zoned, pattern.replace("{tz}", ""));
+  if (pattern.includes("{tz}")) {
+    const tzLabel = getTimezoneLabel(utcDate);
+    return formatted.replace(/\s*$/, "") + " " + tzLabel;
+  }
+  return formatted;
 }
