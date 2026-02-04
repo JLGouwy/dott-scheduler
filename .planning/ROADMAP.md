@@ -28,7 +28,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   1. The application builds and starts locally without errors.
   2. The Prisma schema defines a Booking model with a status enum (PENDING, APPROVED, DECLINED, CANCELLED), a unique constraint on (date, start_time) to prevent double-booking, and UTC timestamps throughout.
   3. All times stored in the database are UTC; any time displayed anywhere in the application is converted to Brussels timezone (CET/CEST) with an explicit timezone label.
-**Plans**: TBD
+**Plans**: 2 plans
+Plans:
+- [ ] 01-01-PLAN.md - Scaffold Next.js and configure Prisma 7 with SQLite
+- [ ] 01-02-PLAN.md - Define Booking schema and timezone utilities
 
 ### Phase 2: Calendar and Booking
 **Goal**: A prospect can browse the room's availability and complete a booking by entering company and contact details, with pricing and the cancellation policy visible throughout.
@@ -82,7 +85,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/TBD | Not started | - |
+| 1. Foundation | 0/2 | Not started | - |
 | 2. Calendar and Booking | 0/TBD | Not started | - |
 | 3. Notifications | 0/TBD | Not started | - |
 | 4. Backoffice | 0/TBD | Not started | - |
@@ -90,4 +93,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 
 ---
 *Roadmap created: 2026-02-04*
-*Last updated: 2026-02-04 after initial creation*
+*Last updated: 2026-02-04 after Phase 1 planning*
