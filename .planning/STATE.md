@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-02-03)
 ## Current Position
 
 Phase: 1 of 5 (Foundation)
-Plan: 1 of TBD in current phase
-Status: In progress
-Last activity: 2026-02-04 -- Completed 01-01-PLAN.md (Next.js scaffold + Prisma 7 config)
+Plan: 2 of 2 in current phase
+Status: Phase complete
+Last activity: 2026-02-04 -- Completed 01-02-PLAN.md (Booking model + timezone utilities)
 
-Progress: [█░░░░░░░░░] ~10%
+Progress: [██░░░░░░░░] ~20% (2 plans complete, phase 1 done)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
-- Average duration: 4 min
-- Total execution time: 4 min
+- Total plans completed: 2
+- Average duration: 3.5 min
+- Total execution time: 7 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-foundation | 1 | 4 min | 4 min |
+| 01-foundation | 2 | 7 min | 3.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (4 min)
-- Trend: baseline established
+- Last 5 plans: 01-01 (4 min), 01-02 (3 min)
+- Trend: steady
 
 *Updated after each plan completion*
 
@@ -47,6 +47,9 @@ Recent decisions affecting current work:
 - Phase 5: Cancellation token design (JWT vs. HMAC, expiry window, single-use enforcement) is a security decision that deserves focused design work before implementation. Research flags this as the one spike worth running.
 - 01-01: Prisma 7 flat layout adopted (lib/generated/prisma). Import path is ./generated/prisma/client (Prisma 7 uses client.ts entry, not index). Datasource URL lives in prisma.config.ts only.
 - 01-01: Next.js 16.1.6 scaffold uses flat layout (app/, lib/ at root). @/* alias maps to project root.
+- 01-02: date-fns added as explicit dependency. @date-fns/tz does not pull it transitively; format/startOfDay require it directly.
+- 01-02: datasource block kept without url field per 01-01 pattern. prisma.config.ts owns DATABASE_URL.
+- 01-02: prisma/dev.db added to .gitignore.
 
 ### Pending Todos
 
@@ -58,6 +61,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-04T14:47:17Z
-Stopped at: Completed 01-01-PLAN.md. Next.js scaffold and Prisma 7 client configured. Ready for next plan in Phase 1.
+Last session: 2026-02-04T19:04:52Z
+Stopped at: Completed 01-02-PLAN.md. Phase 1 foundation is complete. Booking model, migration, and timezone utilities all in place.
 Resume file: None
