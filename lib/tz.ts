@@ -62,7 +62,7 @@ export function brusselsToUTC(
  * Uses Intl.DateTimeFormat which correctly returns CET/CEST for Europe/Brussels.
  */
 function getTimezoneLabel(date: Date): string {
-  const formatter = new Intl.DateTimeFormat("en-US", {
+  const formatter = new Intl.DateTimeFormat("en-GB", {
     timeZone: SPACE_TZ,
     timeZoneName: "short",
   });
