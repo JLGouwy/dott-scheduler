@@ -11,8 +11,9 @@ import { z } from "zod";
  */
 export const bookingFormSchema = z.object({
   // Slot selection (populated from calendar, passed as hidden fields)
-  startTime: z.coerce.date(),
-  endTime: z.coerce.date(),
+  // Use string().transform() to convert ISO strings to Date objects
+  startTime: z.string().transform((val) => new Date(val)),
+  endTime: z.string().transform((val) => new Date(val)),
 
   // Company details (BOOK-05)
   companyName: z.string().min(2, "Company name is required"),
@@ -39,7 +40,13 @@ export const bookingFormSchema = z.object({
 });
 
 /**
- * TypeScript type inferred from the booking form schema.
- * Use this for type-safe form handling.
+ * TypeScript type for form input values (before transformation).
+ * Use this for React Hook Form's defaultValues and register.
+ */
+export type BookingFormInput = z.input<typeof bookingFormSchema>;
+
+/**
+ * TypeScript type for validated/transformed data (after transformation).
+ * Use this for the onSubmit handler and server actions.
  */
 export type BookingFormData = z.infer<typeof bookingFormSchema>;
