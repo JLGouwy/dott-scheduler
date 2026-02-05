@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -74,6 +75,14 @@ export function BookingForm({
 
   // Watch the checkbox value for controlled behavior
   const acceptsCancellationPolicy = watch("acceptsCancellationPolicy");
+
+  // Update form values when selectedSlot changes
+  useEffect(() => {
+    if (selectedSlot) {
+      setValue("startTime", selectedSlot.start.toISOString());
+      setValue("endTime", selectedSlot.end.toISOString());
+    }
+  }, [selectedSlot, setValue]);
 
   // If no slot selected, prompt user to select one
   if (!selectedSlot) {
