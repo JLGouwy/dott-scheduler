@@ -42,7 +42,11 @@ Plans:
   2. A prospect can select a slot starting on the hour or half-hour, with a minimum duration of 60 minutes and duration increments of 30 minutes; the room is bookable from 9am to 8pm every day of the week.
   3. The price per hour (EUR 10 excl. VAT) is visible on the calendar and in the booking form, and the total cost for the selected duration is calculated and shown before submission.
   4. A prospect fills in company name, VAT number, first name, last name, email, and phone, reviews the 24h cancellation policy, and submits the booking successfully; the booking appears on the calendar as pending.
-**Plans**: TBD
+**Plans**: 3 plans
+Plans:
+- [ ] 02-01-PLAN.md - Calendar infrastructure (react-big-calendar, pricing, bookings fetch)
+- [ ] 02-02-PLAN.md - Booking form and validation (Zod schema, React Hook Form, shadcn/ui)
+- [ ] 02-03-PLAN.md - Integration and Server Action (createBooking, main page)
 
 ### Phase 3: Notifications
 **Goal**: Every booking state change triggers the correct email to the correct people, and the email layer is decoupled from booking logic so that email failures do not break bookings.
@@ -86,11 +90,11 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete | 2026-02-04 |
-| 2. Calendar and Booking | 0/TBD | Not started | - |
+| 2. Calendar and Booking | 0/3 | Not started | - |
 | 3. Notifications | 0/TBD | Not started | - |
 | 4. Backoffice | 0/TBD | Not started | - |
 | 5. Cancellation | 0/TBD | Not started | - |
 
 ---
 *Roadmap created: 2026-02-04*
-*Last updated: 2026-02-04 after Phase 1 planning*
+*Last updated: 2026-02-05 after Phase 2 planning*
