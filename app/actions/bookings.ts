@@ -10,6 +10,12 @@ import { startOfWeek, endOfWeek } from "date-fns";
 import { SPACE_TZ, brusselsDayFromUTC } from "@/lib/tz";
 import { bookingFormSchema } from "@/lib/schemas/booking";
 import { validateSlotSelection } from "@/lib/validation";
+import {
+  sendEmail,
+  getAdminEmail,
+  formatDateForEmail,
+  formatTimeForEmail,
+} from "@/lib/email";
 
 /**
  * Calendar event format compatible with react-big-calendar.
@@ -144,7 +150,7 @@ export async function createBooking(
     const date = brusselsDayFromUTC(data.startTime);
 
     // Create the booking
-    await prisma.booking.create({
+    const booking = await prisma.booking.create({
       data: {
         status: "PENDING",
         date,
@@ -158,6 +164,60 @@ export async function createBooking(
         phone: data.phone,
       },
     });
+
+    // Send notification email to admin (non-blocking)
+    const adminEmail = getAdminEmail();
+    if (adminEmail) {
+      const formattedDate = formatDateForEmail(data.startTime);
+      const formattedStartTime = formatTimeForEmail(data.startTime);
+      const formattedEndTime = formatTimeForEmail(data.endTime);
+
+      // Fire and forget - don't await to avoid blocking the response
+      sendEmail({
+        to: adminEmail,
+        subject: `[Nouvelle réservation] ${data.companyName} - ${formattedDate}`,
+        text: `Nouvelle demande de réservation
+
+Détails de la réservation:
+- ID: ${booking.id}
+- Date: ${formattedDate}
+- Horaire: ${formattedStartTime} - ${formattedEndTime}
+
+Informations client:
+- Entreprise: ${data.companyName}
+- Numéro TVA: ${data.vatNumber}
+- Contact: ${data.firstName} ${data.lastName}
+- Email: ${data.email}
+- Téléphone: ${data.phone}
+
+Statut: EN ATTENTE D'APPROBATION
+
+Connectez-vous au backoffice pour approuver ou refuser cette réservation.`,
+        html: `
+          <h2>Nouvelle demande de réservation</h2>
+          
+          <h3>Détails de la réservation</h3>
+          <ul>
+            <li><strong>ID:</strong> ${booking.id}</li>
+            <li><strong>Date:</strong> ${formattedDate}</li>
+            <li><strong>Horaire:</strong> ${formattedStartTime} - ${formattedEndTime}</li>
+          </ul>
+          
+          <h3>Informations client</h3>
+          <ul>
+            <li><strong>Entreprise:</strong> ${data.companyName}</li>
+            <li><strong>Numéro TVA:</strong> ${data.vatNumber}</li>
+            <li><strong>Contact:</strong> ${data.firstName} ${data.lastName}</li>
+            <li><strong>Email:</strong> <a href="mailto:${data.email}">${data.email}</a></li>
+            <li><strong>Téléphone:</strong> ${data.phone}</li>
+          </ul>
+          
+          <p><strong>Statut:</strong> <span style="color: orange;">EN ATTENTE D'APPROBATION</span></p>
+          
+          <p>Connectez-vous au backoffice pour approuver ou refuser cette réservation.</p>
+        `,
+      });
+    }
 
     return {
       success: true,
